@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"content="width=device-width,initial-scale=1.0">
+        <title>Counter App</title>
+    </head>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: cursive;
+        }
+        body{
+            background: linear-gradient(to left,rgb(143, 250, 205),rgb(74, 247, 189));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            transition: .4s;
+        }
+        .container{
+            width: 370px;
+            min-height: 550px;
+            background: whitesmoke;
+            border-radius: 25px;
+            padding: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        }
+        .header{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .menu i{
+            font-size: 20px;
+            color: lightseagreen;
+            cursor: pointer;
+        }
+        .title{
+            text-align: center;
+        }
+        .title h2{
+            color: lightcoral;
+            font-size: 22px;
+        }
+        .title p{
+            color: black;
+            font-size: 12px;
+        }
+        .dark-btn{
+            width: 45px;
+            height: 45px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            background: rgb(90, 90, 90);
+            color: rgb(255, 255, 255);
+            font-size: 16px;
+            transition: .3s;
+        }
+        .dark-btn:hover{
+            background: rgb(0, 0, 0);
+            color: white;
+        }
+        .card{
+            background: linear-gradient(to right,rgb(229, 153, 238),rgb(195, 80, 248));
+            border-radius: 20px;
+            text-align: center;
+            padding: 30px 15px;
+            margin-bottom: 20px;
+            transition: .4s;
+        }
+        .card p{
+            font-size: 30px;
+            color: black;
+        }
+        .card textarea{
+            width:100%;
+            height:150px;
+            margin-top:15px;
+            padding:10px;
+            border:none;
+            border-radius:10px;
+            resize:none;
+            font-size:16px;
+            outline:none;
+        }
+        .section{
+            background: rgb(174, 107, 236);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 18px;
+        }
+        .stats-container{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+    margin-top:15px;
+}
+
+
+.stat-card{
+    background:rgb(238, 143, 240);
+    padding:18px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+    transition:.3s;
+}
+
+
+.stat-card:hover{
+    transform:translateY(-4px);
+}
+
+
+.stat-card h3{
+    font-size:25px;
+    color:rgb(120,60,200);
+    margin-bottom:5px;
+}
+
+
+.stat-card p{
+    font-size:13px;
+    color:gray;
+    font-weight:bold;
+}
+
+
+.dark .stat-card{
+    background:#333;
+}
+
+
+.dark .stat-card h3{
+    color:white;
+}
+
+
+.dark .stat-card p{
+    color:#ddd;
+}
+        @media(max-width:450px){
+            .container{
+                width: 97%;
+            }
+            .buttons{
+                grid-template-columns: 1fr;
+            }
+            .card h1{
+                font-size: 50px;
+            }
+            .stats-container{
+        grid-template-columns:1fr;
+    }
+        }
+    </style>
+    <body>
+
+        <div class="container">
+
+            <div class="header">
+
+                <div class="menu">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+
+                <div class="title">
+
+                    <h2>Counter App</h2>
+                    <p>A Simple Counter.</p>
+                </div>
+                <button class="dark-btn" onclick="darkMode()">
+                    <i class="fa-solid fa-moon">Dark</i>
+                </button>
+            </div>
+
+            <div class="card">
+                <p>Character Counter</p>
+
+                <textarea id="textBox" placeholder="Type your paragraph here..."
+                oninput="updateCount()"></textarea>
+
+                <h2 id="count">Characters : 0</h2>
+            </div>
+
+
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <span>No.Of Words:</span>
+                    <span id="words">0</span>
+                </div>
+
+                <div class="stat-card">
+        <span>No. of Characters</span>
+        <span id="characters">0</span>
+    </div>
+
+    <div class="stat-card">
+        <span>No. of Spaces</span>
+        <span id="spaces">0</span>
+    </div>
+
+    <div class="stat-card">
+        <span>No. of Sentences</span>
+        <span id="sentences">0</span>
+    </div>
+
+    <div class="stat-card">
+        <span>No. of Paragraphs</span>
+        <span id="paragraphs">0</span>
+    </div>
+
+    <div class="stat-card">
+        <span>Reading Time</span>
+        <span id="reading">0 min</span>
+    </div>
+
+
+            </div>
+        </div>
+
+        <script>
+            const textBox = document.getElementById("textBox");
+
+const words = document.getElementById("words");
+const characters = document.getElementById("characters");
+const spaces = document.getElementById("spaces");
+const sentences = document.getElementById("sentences");
+const paragraphs = document.getElementById("paragraphs");
+const reading = document.getElementById("reading");
+
+
+function updateCount(){
+
+    let text = textBox.value;
+
+    characters.innerHTML = text.length;
+
+    let spaceCount = (text.match(/ /g) || []).length;
+    spaces.innerHTML = spaceCount;
+
+    let wordCount = text.trim() === "" ? 0 : text.trim().split(/\s+/).length;
+    words.innerHTML = wordCount;
+
+    let sentenceCount = text.split(/[.!?]+/)
+    .filter(sentence => sentence.trim() !== "")
+    .length;
+
+    sentences.innerHTML = sentenceCount;
+
+    let paragraphCount = text.split(/\n+/)
+    .filter(p => p.trim() !== "")
+    .length;
+
+    paragraphs.innerHTML = paragraphCount;
+
+    let time = Math.ceil(wordCount / 200);
+
+    reading.innerHTML = time + " min";
+
+}
+
+
+function darkMode(){
+
+    document.body.classList.toggle("dark");
+
+}
+        </script>
+    </body>
+</html>
